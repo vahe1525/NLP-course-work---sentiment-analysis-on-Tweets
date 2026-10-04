@@ -28,6 +28,15 @@ sentiment analysis on social-media posts.
 5. After finishing: run the verification, report results and anything surprising, then STOP.
    Never start the next task on your own.
 
+## Simplicity (MANDATORY)
+The user must understand every line of the code. Therefore:
+- Write the simplest code that solves the task. No extra features, options or abstractions
+  that the task did not ask for.
+- Prefer plain functions over classes, explicit code over clever code, few files over many.
+- No defensive over-engineering (CLI flags, plugins, generic frameworks) unless requested.
+- In the plan, explain every new concept or library the user may not know, in simple terms.
+- If a simpler alternative exists, mention it in the plan together with its trade-off.
+
 ## Environment
 - OS: Windows, shell: Git Bash. Virtual environment: `.venv` (venv + pip).
 - Activation does not persist between commands, so ALWAYS call the interpreter explicitly:
@@ -47,3 +56,7 @@ sentiment analysis on social-media posts.
 - All paths come from a central config (pathlib, relative to the project root). No absolute paths,
   so the project also runs on Colab/Kaggle.
 - Fixed random seed (42) wherever randomness is involved.
+
+## Git
+- Do NOT run git commands that change the repository (no add, commit, push, branch, reset).
+  The user handles all git operations himself. Read-only commands (status, diff, log) are fine.
