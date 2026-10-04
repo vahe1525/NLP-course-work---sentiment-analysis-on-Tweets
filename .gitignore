@@ -361,3 +361,46 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# ===== Python / ML project =====
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python build artifacts and caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Data: reproducible via scripts; keep only the directory skeleton
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# Models and checkpoints
+results/models/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.joblib
+*.pkl
+*.onnx
+
+# Experiment tracking
+wandb/
+runs/
+mlruns/
+
+# Secrets
+.env
