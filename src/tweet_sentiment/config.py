@@ -35,6 +35,7 @@ FIGURES_DIR: Path = REPORTS_DIR / "figures"
 
 DATASET_NAME: str = "cardiffnlp/tweet_eval"
 DATASET_CONFIG: str = "sentiment"
+DATASET_REVISION: str = "b3a375baf0f409c77e6bc7aa35102b7b3534f8be"  # Hub commit SHA
 
 ID2LABEL: dict[int, str] = {0: "negative", 1: "neutral", 2: "positive"}
 LABEL2ID: dict[str, int] = {label: idx for idx, label in ID2LABEL.items()}
