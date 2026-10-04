@@ -1,0 +1,49 @@
+# Project: Twitter Sentiment Analysis (NLP course work)
+
+## Context
+University course work for the NLP course ("Բնական լեզվի մշակում"): a system that performs
+sentiment analysis on social-media posts.
+- Dataset: TweetEval, `sentiment` config (`cardiffnlp/tweet_eval` on Hugging Face).
+- Labels: 0 = negative, 1 = neutral, 2 = positive.
+- Splits: train 45,615 / validation 2,000 / test 12,284.
+- Primary metric: macro-averaged recall (AvgRec). Secondary: accuracy, macro-F1, F1^PN.
+- Planned comparison: classical models (TF-IDF + NB / LR / SVM) vs a fine-tuned transformer.
+- The final report is written in Armenian; every figure and table must be reproducible from code.
+
+## Communication
+- Plans, explanations, questions and reports to the user: **Armenian**.
+- Code, comments, docstrings, identifiers, commit messages: **English**.
+
+## Workflow rules (MANDATORY)
+1. One task at a time. Each task comes as a prompt from the user.
+2. Before creating or changing ANY file, present a plan and WAIT for explicit approval.
+   The plan must be code-level:
+   - files to create/modify and the purpose of each
+   - key functions/classes with signatures and short pseudocode
+   - libraries used and why; alternatives considered
+   - edge cases and how they are handled
+   - how the result will be verified (checks, expected numbers)
+3. If anything is ambiguous, ask in the plan instead of assuming.
+4. After approval, implement ONLY the approved plan. If a deviation becomes necessary, stop and ask.
+5. After finishing: run the verification, report results and anything surprising, then STOP.
+   Never start the next task on your own.
+
+## Environment
+- OS: Windows, shell: Git Bash. Virtual environment: `.venv` (venv + pip).
+- Activation does not persist between commands, so ALWAYS call the interpreter explicitly:
+  `.venv/Scripts/python.exe -m pip install ...`, `.venv/Scripts/python.exe scripts/<name>.py`.
+- Never install packages into the global Python.
+- Add a dependency only when the current task needs it; pin exact versions in `requirements.txt`.
+
+## Data rules
+- `data/raw/` is immutable: written once by the download script, never edited by hand or by code.
+- All transformations happen in code; derived data goes to `data/processed/`.
+- The test split is used only for final evaluation, never for model selection or hyperparameter tuning.
+- Data files are not committed to git; they are reproducible via scripts.
+
+## Code conventions
+- Reusable logic lives in the `src/` package; notebooks only call it and present results.
+- Type hints and short docstrings on public functions.
+- All paths come from a central config (pathlib, relative to the project root). No absolute paths,
+  so the project also runs on Colab/Kaggle.
+- Fixed random seed (42) wherever randomness is involved.
