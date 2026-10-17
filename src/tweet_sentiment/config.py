@@ -2,26 +2,7 @@
 
 from pathlib import Path
 
-_ROOT_MARKER = "pyproject.toml"
-
-
-def find_project_root(start: Path | None = None) -> Path:
-    """Return the first directory at or above `start` that contains pyproject.toml.
-
-    Defaults to the location of this file, so the result does not depend on the
-    current working directory.
-    """
-    start = (start or Path(__file__)).resolve()
-    for candidate in [start, *start.parents]:
-        if (candidate / _ROOT_MARKER).is_file():
-            return candidate
-    raise RuntimeError(
-        f"Project root not found above {start}. "
-        "Install the package in editable mode: `pip install -e .`"
-    )
-
-
-PROJECT_ROOT: Path = find_project_root()
+PROJECT_ROOT: Path = Path(__file__).resolve().parents[2]  # src/tweet_sentiment/config.py -> root
 
 DATA_DIR: Path = PROJECT_ROOT / "data"
 RAW_DATA_DIR: Path = DATA_DIR / "raw"
