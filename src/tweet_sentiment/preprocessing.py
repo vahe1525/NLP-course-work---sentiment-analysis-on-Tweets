@@ -1,4 +1,10 @@
-"""Layer A text normalization: fix technical artifacts so all splits look alike."""
+"""Text preprocessing in two layers.
+
+Layer A, normalize(): fixes technical artifacts (escapes, HTML entities, quoting) so all
+splits look alike; used for every model (its output is data/processed/).
+Layer B, tokenize_classical(): splits normalized text into tokens for the classical
+TF-IDF/BoW vectorizers; the embedding model uses its own tokenizer.
+"""
 
 import html
 import re

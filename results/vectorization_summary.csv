@@ -1,0 +1,6 @@
+vectorizer,n_features,nnz_train,nnz_validation,zero_pct_validation,nnz_test,zero_pct_test,seconds
+bow_word_1,47460,19.9,19.5,0.0,14.1,0.041,10.1
+tfidf_word_1,47460,19.9,19.5,0.0,14.1,0.041,10.4
+tfidf_word_1-2,406670,40.6,34.5,0.0,22.1,0.041,12.4
+tfidf_char_2-5,307022,267.7,265.1,0.0,234.4,0.0,16.2
+tfidf_word_1-2+char_2-5,713692,308.3,299.6,0.0,256.4,0.0,30.1

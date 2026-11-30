@@ -6,8 +6,10 @@ sentiment analysis on social-media posts.
 - Dataset: TweetEval, `sentiment` config (`cardiffnlp/tweet_eval` on Hugging Face).
 - Labels: 0 = negative, 1 = neutral, 2 = positive.
 - Splits: train 45,615 / validation 2,000 / test 12,284.
-- Primary metric: macro-averaged recall (AvgRec). Secondary: accuracy, macro-F1, F1^PN.
-- Planned comparison: classical models (TF-IDF + NB / LR / SVM) vs a fine-tuned transformer.
+- Approach: two feature types are compared with the same classifier (Logistic Regression):
+  TF-IDF/BoW vectorizers and frozen Qwen3-Embedding-0.6B sentence embeddings.
+  A second classifier will be added later. No LLM, no fine-tuning.
+- Primary metric: macro-averaged recall (AvgRec). Secondary: accuracy, macro-F1, F1^PN, log loss.
 - The final report is written in Armenian; every figure and table must be reproducible from code.
 
 ## Communication
@@ -42,6 +44,8 @@ The user must understand every line of the code. Therefore:
 - Activation does not persist between commands, so ALWAYS call the interpreter explicitly:
   `.venv/Scripts/python.exe -m pip install ...`, `.venv/Scripts/python.exe scripts/<name>.py`.
 - Never install packages into the global Python.
+- torch is a CUDA build (installed via the `--extra-index-url` line in requirements.txt);
+  embeddings are computed on the GPU.
 - Add a dependency only when the current task needs it; pin exact versions in `requirements.txt`.
 
 ## Data rules
