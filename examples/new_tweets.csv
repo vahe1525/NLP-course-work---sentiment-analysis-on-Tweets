@@ -1,0 +1,25 @@
+text,expected,note
+Worst customer service ever. Waited 2 hours and nobody even apologized. #fail,negative,
+I can't believe they cancelled my flight again. So done with this airline 😡,negative,emoji
+"@user this update broke everything, now my phone won't even turn on",negative,mention
+Not impressed. The food was cold and the waiter was rude.,negative,negation
+Can't stop thinking about how unfair this whole situation is. I'm exhausted.,negative,
+"Another day, another delayed train. Thanks for nothing, @user",negative,sarcasm
+This movie is NOT good. Two hours of my life I'll never get back.,negative,negation
+"RIP to the legend, such sad news this morning 💔",negative,emoji
+The city council will vote on the new budget proposal on Thursday at 6pm.,neutral,news
+Apple releases iOS update with bug fixes and security patches https://t.co/abc123,neutral,url
+"Match starts at 8pm, lineup announced an hour before kickoff.",neutral,sport
+Reminder: the library is closed on Monday for the holiday.,neutral,
+Just landed in Berlin. Hotel check-in is at 3.,neutral,
+Anyone know what time the pharmacy opens tomorrow?,neutral,question
+"New episode of the podcast is out today, link in bio.",neutral,
+"Government and union leaders meet today to discuss the strike, talks expected to last until evening.",neutral,political news
+Just got the job!!! So happy right now 🎉🎉,positive,emoji
+"Best concert of my life, the band was absolutely amazing #blessed",positive,hashtag
+"@user thank you so much, you made my day :)",positive,emoticon
+"Not bad at all, actually really enjoyed the new album",positive,negation
+Can't wait for the weekend! Beach trip with my best friends ☀️,positive,emoji
+"This new coffee place is a hidden gem, highly recommend!",positive,
+"Finally finished my thesis and it turned out great, feeling proud",positive,
+"Love how kind everyone has been today, restored my faith in people ❤️",positive,emoji

@@ -5,13 +5,11 @@ import time
 import numpy as np
 import pandas as pd
 import torch
-from sentence_transformers import SentenceTransformer
 
-from tweet_sentiment.config import EMBEDDING_MODEL, EMBEDDING_MODEL_REVISION, EMBEDDINGS_DIR
+from tweet_sentiment.config import EMBEDDINGS_DIR
 from tweet_sentiment.data import load_split
+from tweet_sentiment.embeddings import PROMPT, embed, load_embedding_model
 
-PROMPT = "Instruct: Classify the sentiment of a given tweet as negative, neutral, or positive\nQuery:"
-BATCH_SIZE = 64
 DIM = 1024
 OUT_DIR = EMBEDDINGS_DIR / "qwen3-embedding-0.6b"
 SENTENCES = [
@@ -23,8 +21,7 @@ SENTENCES = [
 
 print(f"PROMPT = {PROMPT!r}")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-model = SentenceTransformer(EMBEDDING_MODEL, revision=EMBEDDING_MODEL_REVISION, device="cuda",
-                            model_kwargs={"dtype": torch.float16})
+model = load_embedding_model()
 
 for split in ["train", "validation", "test"]:
     texts = load_split(split, processed=True)["text"].tolist()  # normalized text, original order
@@ -35,8 +32,7 @@ for split in ["train", "validation", "test"]:
               f"{path.stat().st_size / 2**20:.1f} MB")
     else:
         start = time.perf_counter()
-        emb = model.encode(texts, prompt=PROMPT, batch_size=BATCH_SIZE,
-                           normalize_embeddings=True, show_progress_bar=True).astype(np.float32)
+        emb = embed(model, texts)
         seconds = time.perf_counter() - start
         np.save(path, emb)
         print(f"{split}: shape {emb.shape}, {seconds:.1f} s, {path.stat().st_size / 2**20:.1f} MB")
@@ -48,7 +44,7 @@ for split in ["train", "validation", "test"]:
 print(f"Peak GPU memory: {torch.cuda.max_memory_allocated() / 2**20:.0f} MB")
 
 # Sanity print: the vectors have norm 1, so the dot product is the cosine similarity.
-emb = model.encode(SENTENCES, prompt=PROMPT, normalize_embeddings=True).astype(np.float32)
+emb = embed(model, SENTENCES)
 similarity = pd.DataFrame(emb @ emb.T, index=SENTENCES, columns=[1, 2, 3, 4])
 print("\nCosine similarity:")
 print(similarity.round(3).to_string())

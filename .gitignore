@@ -29,6 +29,7 @@ results/models/
 *.bin
 *.safetensors
 *.joblib
+!models/*.joblib
 *.pkl
 *.onnx
 

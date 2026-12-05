@@ -4,7 +4,8 @@ Three-class sentiment analysis (negative / neutral / positive) on the
 [TweetEval](https://huggingface.co/datasets/cardiffnlp/tweet_eval) `sentiment` dataset.
 Two feature types are compared with the same classifier (Logistic Regression):
 TF-IDF/BoW vectorizers and frozen [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B)
-sentence embeddings. A second classifier will be added later; no LLM, no fine-tuning.
+sentence embeddings. The second classifier is a Linear SVM (LinearSVC), run on the same features;
+no LLM, no fine-tuning.
 The primary metric is macro-averaged recall (AvgRec); secondary metrics are accuracy,
 macro-F1, F1^PN and log loss.
 
@@ -18,6 +19,8 @@ notebooks/           analysis notebooks (call code from src/, present results)
 scripts/             command-line entry points
 results/             metrics and summaries
 results/predictions/ per-model predictions (reproducible, not committed)
+models/              the final trained classifier (.joblib, committed)
+examples/            hand-written tweets for the demo
 reports/figures/     figures for the report
 src/tweet_sentiment/ reusable package; config.py holds all paths and constants
 ```
@@ -66,4 +69,15 @@ Run the scripts in this order with `.venv/Scripts/python.exe scripts/<name>.py`:
 | 6 | `train_logreg.py` | Logistic Regression on every vectorizer → `results/predictions/logreg__*.csv`, `results/logreg_summary.csv` |
 | 7 | `embed_texts.py` (GPU) | Qwen3 embeddings → `data/embeddings/qwen3-embedding-0.6b/<split>.npy` |
 | 8 | `train_logreg_embeddings.py` | Logistic Regression on the embeddings → `results/predictions/logreg__*.csv`, `results/logreg_embeddings_summary.csv` |
-| 9 | `evaluate.py` | metrics for all predictions → `results/metrics.csv`, `results/confusion_matrices.csv` |
+| 9 | `train_svm.py` | Linear SVM (LinearSVC) on the same 6 feature types → `results/predictions/svm__*.csv`, `results/svm_summary.csv` |
+| 10 | `evaluate.py` | metrics for all predictions → `results/metrics.csv`, `results/confusion_matrices.csv` |
+| 11 | `train_final.py` | final model (LR on Qwen3 embeddings, balanced, C=1, train only) → `models/logreg_qwen3-embedding-0.6b_balanced.joblib` |
+| 12 | `check_inference.py` (GPU) | raw tweets through `predict()` must reproduce the saved validation/test predictions (prints only) |
+| 13 | `predict_demo.py` (GPU) | final model on `examples/new_tweets.csv`, odd inputs and timing (prints only) |
+
+## Use the final model
+
+```python
+from tweet_sentiment.inference import predict
+predict("Just got the job!!! So happy right now 🎉")  # DataFrame: text, label, p_negative, p_neutral, p_positive
+```

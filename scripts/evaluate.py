@@ -9,7 +9,7 @@ from tweet_sentiment.config import ID2LABEL, RESULTS_DIR
 from tweet_sentiment.features import VECTORIZER_NAMES
 
 LABELS = list(ID2LABEL)  # [0, 1, 2]
-CLASSIFIERS = ["logreg"]
+CLASSIFIERS = ["logreg", "svm"]
 FEATURES = VECTORIZER_NAMES + ["qwen3-embedding-0.6b"]  # 5 TF-IDF/BoW vectorizers + embeddings
 CLASS_WEIGHTS = ["none", "balanced"]
 SPLIT_SIZES = {"validation": 2000, "test": 12284}
@@ -26,7 +26,8 @@ def compute_metrics(label, pred, proba) -> dict:
         "avgrec": recall_score(label, pred, average="macro"),
         "macro_f1": f1_score(label, pred, average="macro"),
         "f1_pn": f1_score(label, pred, labels=[0, 2], average="macro"),
-        "log_loss": log_loss(label, proba, labels=LABELS),
+        # SVM files have scores, not probabilities: no log loss for them.
+        "log_loss": log_loss(label, proba, labels=LABELS) if proba is not None else np.nan,
     }
     # Column order: all recalls, then all precisions, then all F1 scores.
     for metric_name, values in [("recall", recall), ("precision", precision), ("f1", f1)]:
@@ -65,7 +66,8 @@ for classifier in CLASSIFIERS:
                 df = pd.read_csv(pred_dir / f"{classifier}__{features}__{cw}__{split}.csv")
                 assert len(df) == size, f"{classifier} {features} {cw} {split}: {len(df)} rows"
 
-                m = compute_metrics(df["label"], df["pred"], df[PROBA_COLUMNS].to_numpy())
+                proba = df[PROBA_COLUMNS].to_numpy() if set(PROBA_COLUMNS) <= set(df.columns) else None
+                m = compute_metrics(df["label"], df["pred"], proba)
                 assert np.isclose(m["avgrec"], balanced_accuracy_score(df["label"], df["pred"]))
 
                 cm = m.pop("confusion_matrix")
@@ -108,3 +110,17 @@ for split in SPLIT_SIZES:
                       columns=[f"pred {ID2LABEL[i]}" for i in LABELS])
     print(f"\n{split} confusion matrix:")
     print(cm.to_string())
+
+# 6) LR vs SVM with the features fixed: one row per (features, class_weight).
+lookup = metrics.set_index(["classifier", "features", "class_weight", "split"])
+rows = []
+for features in FEATURES:
+    for cw in CLASS_WEIGHTS:
+        row = {"features": features, "class_weight": cw}
+        for metric, split, short in [("avgrec", "validation", "val"), ("avgrec", "test", "test"),
+                                     ("macro_f1", "test", "test")]:
+            for classifier in CLASSIFIERS:
+                row[f"{metric}_{short}_{classifier}"] = lookup.loc[(classifier, features, cw, split), metric]
+        rows.append(row)
+print("\nLR vs SVM:")
+print(pd.DataFrame(rows).to_string(index=False, float_format="%.3f"))

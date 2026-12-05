@@ -1,0 +1,13 @@
+features,class_weight,n_features,n_iter,converged,fit_seconds,validation_pred_negative,validation_pred_neutral,validation_pred_positive,test_pred_negative,test_pred_neutral,test_pred_positive
+bow_word_1,none,47460,2733,True,27.1,290,891,819,3101,6030,3153
+bow_word_1,balanced,47460,3428,True,28.6,342,844,814,3465,5733,3086
+tfidf_word_1,none,47460,50,True,1.0,251,956,793,2960,6421,2903
+tfidf_word_1,balanced,47460,86,True,1.1,358,860,782,3913,5621,2750
+tfidf_word_1-2,none,406670,42,True,1.9,241,930,829,2570,6706,3008
+tfidf_word_1-2,balanced,406670,64,True,2.1,296,874,830,3272,6101,2911
+tfidf_char_2-5,none,307022,49,True,6.3,256,940,804,2842,6380,3062
+tfidf_char_2-5,balanced,307022,84,True,6.7,362,840,798,3763,5583,2938
+tfidf_word_1-2+char_2-5,none,713692,58,True,8.5,260,902,838,2929,6176,3179
+tfidf_word_1-2+char_2-5,balanced,713692,85,True,9.5,305,867,828,3346,5810,3128
+qwen3-embedding-0.6b,none,1024,11,True,45.6,285,984,731,3794,5887,2603
+qwen3-embedding-0.6b,balanced,1024,12,True,42.0,415,836,749,4914,4753,2617

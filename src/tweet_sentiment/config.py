@@ -9,6 +9,7 @@ RAW_DATA_DIR: Path = DATA_DIR / "raw"
 PROCESSED_DATA_DIR: Path = DATA_DIR / "processed"
 EMBEDDINGS_DIR: Path = DATA_DIR / "embeddings"
 RESULTS_DIR: Path = PROJECT_ROOT / "results"
+MODELS_DIR: Path = PROJECT_ROOT / "models"  # final trained classifier (small, committed)
 FIGURES_DIR: Path = PROJECT_ROOT / "reports" / "figures"
 
 DATASET_NAME: str = "cardiffnlp/tweet_eval"

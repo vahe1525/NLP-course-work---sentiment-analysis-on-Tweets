@@ -8,7 +8,9 @@ sentiment analysis on social-media posts.
 - Splits: train 45,615 / validation 2,000 / test 12,284.
 - Approach: two feature types are compared with the same classifier (Logistic Regression):
   TF-IDF/BoW vectorizers and frozen Qwen3-Embedding-0.6B sentence embeddings.
-  A second classifier will be added later. No LLM, no fine-tuning.
+  The second classifier is a Linear SVM (LinearSVC), run on the same features. No LLM, no fine-tuning.
+- Final model: Logistic Regression on Qwen3 embeddings, class_weight="balanced", C=1.0, trained on
+  train only, stored in models/; to change it, edit the constants in scripts/train_final.py and re-run it.
 - Primary metric: macro-averaged recall (AvgRec). Secondary: accuracy, macro-F1, F1^PN, log loss.
 - The final report is written in Armenian; every figure and table must be reproducible from code.
 
