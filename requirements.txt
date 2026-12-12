@@ -11,4 +11,6 @@ joblib==1.6.0
 torch==2.15.0+cu132
 transformers==5.24.1
 sentence-transformers==6.3.0
+fastapi==0.168.0
+uvicorn==0.56.0
 -e .

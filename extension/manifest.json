@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Tweet Sentiment",
+  "version": "0.1.0",
+  "description": "Predict the sentiment of the selected text with a local model.",
+  "minimum_chrome_version": "116",
+  "permissions": ["contextMenus", "sidePanel", "storage"],
+  "host_permissions": ["http://localhost:8000/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

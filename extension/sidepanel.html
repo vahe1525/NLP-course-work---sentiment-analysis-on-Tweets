@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tweet Sentiment</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <h1>Tweet Sentiment</h1>
+
+  <p id="idle" class="muted">Select text on a page, right-click it and choose “Predict sentiment”.</p>
+
+  <blockquote id="text" hidden></blockquote>
+
+  <p id="loading" class="muted" hidden>Analyzing…</p>
+
+  <p id="error" hidden></p>
+
+  <section id="result" hidden>
+    <div id="label"></div>
+
+    <div class="row negative">
+      <span>Negative</span>
+      <div class="track"><div class="bar" id="bar-negative"></div></div>
+      <span class="percent" id="percent-negative"></span>
+    </div>
+    <div class="row neutral">
+      <span>Neutral</span>
+      <div class="track"><div class="bar" id="bar-neutral"></div></div>
+      <span class="percent" id="percent-neutral"></span>
+    </div>
+    <div class="row positive">
+      <span>Positive</span>
+      <div class="track"><div class="bar" id="bar-positive"></div></div>
+      <span class="percent" id="percent-positive"></span>
+    </div>
+  </section>
+
+  <footer class="muted">The model was trained on English tweets only.</footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light dark;
+  --negative: #c0504d;
+  --neutral: #7f8a96;
+  --positive: #3f8f63;
+  --soft: rgba(127, 138, 150, 0.15);
+}
+
+/* Elements with the "hidden" attribute stay hidden, whatever display their class sets. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+
+blockquote {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  background: var(--soft);
+  border-radius: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+#error {
+  padding: 10px 12px;
+  border-left: 3px solid var(--negative);
+  white-space: pre-line; /* keeps the line break before the command */
+  overflow-wrap: anywhere;
+}
+
+#label {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  color: white;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+#label.negative { background: var(--negative); }
+#label.neutral { background: var(--neutral); }
+#label.positive { background: var(--positive); }
+
+.row {
+  display: grid;
+  grid-template-columns: 64px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.track {
+  height: 8px;
+  background: var(--soft);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+}
+
+.negative .bar { background: var(--negative); }
+.neutral .bar { background: var(--neutral); }
+.positive .bar { background: var(--positive); }
+
+.percent {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  opacity: 0.7;
+}
+
+footer {
+  margin-top: 24px;
+  font-size: 12px;
+}
